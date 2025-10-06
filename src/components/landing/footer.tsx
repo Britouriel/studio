@@ -1,4 +1,3 @@
-import { NovaTechLogo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Github, Linkedin, Twitter } from 'lucide-react';
 import Link from 'next/link';
@@ -8,8 +7,8 @@ export function Footer() {
     <footer className="w-full py-12 bg-card">
       <div className="container grid grid-cols-1 md:grid-cols-3 gap-8">
         <div className="flex flex-col space-y-4">
-          <Link href="#" className="flex items-center space-x-2">
-            <NovaTechLogo className="h-6 w-auto text-foreground" />
+          <Link href="#" className="flex items-center space-x-2 text-foreground font-bold text-lg tracking-wider">
+            NOVATECH
           </Link>
           <p className="text-muted-foreground">
             Solutions technologiques sur-mesure pour propulser votre entreprise vers l'avenir.
