@@ -7,7 +7,7 @@ config();
  *
  * - summarizeBlogInsights - A function that summarizes the content of blog insights.
  * - SummarizeBlogInsightsInput - The input type for the summarizeBlogInsights function.
- * - SummarizeBlogInsightsOutput - The return type for the summarizeBlogInsights function.
+ * - SummarizeBlogInsightsOutput - The return type for the summarizeBlogInsightsOutput function.
  */
 
 import {ai} from '@/ai/genkit';
