@@ -7,6 +7,8 @@
  * - AIChatbotAssistanceInput - The input type for the aiChatbotAssistance function.
  * - AIChatbotAssistanceOutput - The return type for the aiChatbotAssistance function.
  */
+import { config } from "dotenv";
+config();
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';

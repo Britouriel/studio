@@ -1,4 +1,6 @@
 'use server';
+import { config } from "dotenv";
+config();
 
 /**
  * @fileOverview A flow that summarizes blog insights.
