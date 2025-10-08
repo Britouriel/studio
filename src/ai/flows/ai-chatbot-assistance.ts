@@ -1,6 +1,4 @@
 'use server';
-import { config } from "dotenv";
-config();
 
 /**
  * @fileOverview A chatbot AI agent for providing instant assistance to website visitors.
