@@ -1,7 +1,20 @@
+"use client";
+
 import { Button } from '@/components/ui/button';
 import { Github, Linkedin, Twitter } from 'lucide-react';
 import Link from 'next/link';
 import { NovaTechLogo } from '../icons';
+import { useEffect, useState } from 'react';
+
+function CurrentYear() {
+  const [year, setYear] = useState(new Date().getFullYear());
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
+  return <>{year}</>;
+}
 
 export function Footer() {
   return (
@@ -53,7 +66,7 @@ export function Footer() {
       </div>
       <div className="container mt-8 pt-8 border-t">
         <p className="text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} NOVATech. Tous droits réservés.
+          © <CurrentYear /> NOVATech. Tous droits réservés.
         </p>
       </div>
     </footer>
