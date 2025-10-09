@@ -8,7 +8,6 @@ import {Bot, Send, User, X} from 'lucide-react';
 import {FormEvent, useEffect, useRef, useState} from 'react';
 import {ScrollArea} from './ui/scroll-area';
 import {Avatar, AvatarFallback} from './ui/avatar';
-import {cn} from '@/lib/utils';
 
 type Message = {
   role: 'user' | 'assistant';
@@ -60,13 +59,13 @@ export function Chatbot() {
     });
 
     try {
-      const response = await aiChatbotAssistance({history: historyForApi});
+      const stream = await aiChatbotAssistance({history: historyForApi});
 
-      if (!response.body) {
+      if (!stream) {
         throw new Error('The response body is empty.');
       }
-
-      const reader = response.body.getReader();
+      
+      const reader = stream.getReader();
       const decoder = new TextDecoder();
       let assistantResponse = '';
 

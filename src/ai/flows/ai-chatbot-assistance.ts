@@ -10,7 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { config } from 'dotenv';
+import {config} from 'dotenv';
 
 config();
 
@@ -31,7 +31,7 @@ const AIChatbotAssistanceOutputSchema = z.object({
 
 export async function aiChatbotAssistance(input: AIChatbotAssistanceInput) {
   const {history} = input;
-  const {stream, response} = await ai.generateStream({
+  const {stream} = await ai.generateStream({
     prompt: `You are a chatbot designed to answer common questions about Nova Tech's services.
 
   Provide clear and concise answers.
@@ -44,17 +44,16 @@ export async function aiChatbotAssistance(input: AIChatbotAssistanceInput) {
   // Since we are streaming the response, we need to return a ReadableStream
   const readableStream = new ReadableStream({
     async start(controller) {
+      const encoder = new TextEncoder();
       for await (const chunk of stream) {
         const text = chunk.text;
         if (text) {
-          controller.enqueue(text);
+          controller.enqueue(encoder.encode(text));
         }
       }
       controller.close();
     },
   });
 
-  return new Response(readableStream, {
-    headers: {'Content-Type': 'text/plain; charset=utf-8'},
-  });
+  return readableStream;
 }
