@@ -11,6 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import {ReadableStream} from 'stream/web';
+import 'dotenv/config';
 
 const AIChatbotAssistanceInputSchema = z.object({
   history: z.array(
@@ -38,7 +39,7 @@ export async function aiChatbotAssistance(
 
   Here are the services offered by Nova Tech: Diagnostic, Maintenance, Développement, Cloud, IA, Support.`,
     history: history,
-    model: 'googleai/gemini-1.5-flash',
+    model: 'googleai/gemini-pro',
   });
 
   // Since we are streaming the response, we need to return a ReadableStream
