@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {ReadableStream} from 'stream/web';
 
 const AIChatbotAssistanceInputSchema = z.object({
   history: z.array(
@@ -26,7 +27,9 @@ const AIChatbotAssistanceOutputSchema = z.object({
   response: z.string().describe('The response from the AI chatbot.'),
 });
 
-export async function aiChatbotAssistance(input: AIChatbotAssistanceInput) {
+export async function aiChatbotAssistance(
+  input: AIChatbotAssistanceInput
+): Promise<ReadableStream<Uint8Array>> {
   const {history} = input;
   const {stream} = await ai.generateStream({
     prompt: `You are a chatbot designed to answer common questions about Nova Tech's services.
