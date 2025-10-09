@@ -10,8 +10,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {generate} from 'genkit/generate';
-import {Role} from 'genkit/model';
 
 const AIChatbotAssistanceInputSchema = z.object({
   history: z.array(
@@ -36,12 +34,7 @@ export async function aiChatbotAssistance(input: AIChatbotAssistanceInput) {
   Provide clear and concise answers.
 
   Here are the services offered by Nova Tech: Diagnostic, Maintenance, Développement, Cloud, IA, Support.`,
-    history: history as {
-      role: Role;
-      content: {
-        text: string;
-      }[];
-    }[],
+    history: history,
     model: 'googleai/gemini-1.5-flash',
   });
 
