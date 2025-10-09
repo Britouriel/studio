@@ -28,21 +28,21 @@ export function Footer() {
             Solutions technologiques sur-mesure pour propulser votre entreprise vers l'avenir.
           </p>
           <div className="flex space-x-2">
-            <Button variant="ghost" size="icon" asChild>
-              <a href="#" aria-label="Twitter">
+            <a href="https://twitter.com" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+              <Button variant="ghost" size="icon">
                 <Twitter className="h-5 w-5" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <a href="#" aria-label="GitHub">
+              </Button>
+            </a>
+            <a href="https://github.com" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+              <Button variant="ghost" size="icon">
                 <Github className="h-5 w-5" />
-              </a>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <a href="#" aria-label="LinkedIn">
+              </Button>
+            </a>
+            <a href="https://linkedin.com" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+              <Button variant="ghost" size="icon">
                 <Linkedin className="h-5 w-5" />
-              </a>
-            </Button>
+              </Button>
+            </a>
           </div>
         </div>
         <div>

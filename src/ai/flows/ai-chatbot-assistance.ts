@@ -32,12 +32,12 @@ export async function aiChatbotAssistance(
   input: AIChatbotAssistanceInput
 ): Promise<ReadableStream<Uint8Array>> {
   const {history} = input;
+  
+  const systemInstruction = "You are NOVATech Assistant, a helpful, friendly, and concise chatbot. You answer in French. Be brief and to the point.";
+
   const {stream} = await ai.generateStream({
-    prompt: `You are a chatbot designed to answer common questions about Nova Tech's services.
-
-  Provide clear and concise answers.
-
-  Here are the services offered by Nova Tech: Diagnostic, Maintenance, Développement, Cloud, IA, Support.`,
+    model: 'gemini-1.5-flash-latest',
+    prompt: systemInstruction,
     history: history,
   });
 
