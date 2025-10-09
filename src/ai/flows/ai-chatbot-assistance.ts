@@ -40,7 +40,6 @@ export async function aiChatbotAssistance(
 
   Here are the services offered by Nova Tech: Diagnostic, Maintenance, Développement, Cloud, IA, Support.`,
     history: history,
-    model: 'googleai/gemini-1.5-flash-latest',
   });
 
   // Since we are streaming the response, we need to return a ReadableStream
