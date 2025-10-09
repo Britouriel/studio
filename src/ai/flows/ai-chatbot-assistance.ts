@@ -10,43 +10,55 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {generate} from 'genkit/generate';
+import {Message, Role} from 'genkit/model';
 
 const AIChatbotAssistanceInputSchema = z.object({
-  query: z.string().describe('The query from the user.'),
+  history: z.array(
+    z.object({
+      role: z.enum(['user', 'model']),
+      content: z.array(z.object({text: z.string()})),
+    })
+  ),
 });
 export type AIChatbotAssistanceInput = z.infer<typeof AIChatbotAssistanceInputSchema>;
 
+export type AIChatbotAssistanceOutput = z.infer<typeof AIChatbotAssistanceOutputSchema>;
 const AIChatbotAssistanceOutputSchema = z.object({
   response: z.string().describe('The response from the AI chatbot.'),
 });
-export type AIChatbotAssistanceOutput = z.infer<typeof AIChatbotAssistanceOutputSchema>;
 
-export async function aiChatbotAssistance(input: AIChatbotAssistanceInput): Promise<AIChatbotAssistanceOutput> {
-  return aiChatbotAssistanceFlow(input);
-}
-
-const prompt = ai.definePrompt({
-  name: 'aiChatbotAssistancePrompt',
-  input: {schema: AIChatbotAssistanceInputSchema},
-  output: {schema: AIChatbotAssistanceOutputSchema},
-  prompt: `You are a chatbot designed to answer common questions about Nova Tech's services.
+export async function aiChatbotAssistance(input: AIChatbotAssistanceInput) {
+  const {history} = input;
+  const {stream, response} = await ai.generateStream({
+    prompt: `You are a chatbot designed to answer common questions about Nova Tech's services.
 
   Provide clear and concise answers.
 
-  Here are the services offered by Nova Tech: Diagnostic, Maintenance, Développement, Cloud, IA, Support.
+  Here are the services offered by Nova Tech: Diagnostic, Maintenance, Développement, Cloud, IA, Support.`,
+    history: history as {
+      role: Role;
+      content: {
+        text: string;
+      }[];
+    }[],
+    model: 'googleai/gemini-1.5-flash',
+  });
 
-  Respond to the following query:
-  {{query}}`,
-});
+  // Since we are streaming the response, we need to return a ReadableStream
+  const readableStream = new ReadableStream({
+    async start(controller) {
+      for await (const chunk of stream) {
+        const text = chunk.text;
+        if (text) {
+          controller.enqueue(text);
+        }
+      }
+      controller.close();
+    },
+  });
 
-const aiChatbotAssistanceFlow = ai.defineFlow(
-  {
-    name: 'aiChatbotAssistanceFlow',
-    inputSchema: AIChatbotAssistanceInputSchema,
-    outputSchema: AIChatbotAssistanceOutputSchema,
-  },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
-  }
-);
+  return new Response(readableStream, {
+    headers: {'Content-Type': 'text/plain; charset=utf-8'},
+  });
+}
