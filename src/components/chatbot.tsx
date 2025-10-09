@@ -9,12 +9,18 @@ import {FormEvent, useEffect, useRef, useState} from 'react';
 import {ScrollArea} from './ui/scroll-area';
 import {Avatar, AvatarFallback} from './ui/avatar';
 import {cn} from '@/lib/utils';
-import {Message as GenkitMessage, Role} from 'genkit/model';
 
 type Message = {
   role: 'user' | 'assistant';
   content: string;
 };
+
+// Type for the API call history
+type ApiHistory = {
+  role: 'user' | 'model';
+  content: { text: string }[];
+}[];
+
 
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -43,7 +49,7 @@ export function Chatbot() {
     setInput('');
     setIsLoading(true);
 
-    const historyForApi: {role: Role; content: {text: string}[]}[] = messages.map(msg => ({
+    const historyForApi: ApiHistory = messages.map(msg => ({
       role: msg.role === 'user' ? 'user' : 'model',
       content: [{text: msg.content}],
     }));
@@ -83,6 +89,7 @@ export function Chatbot() {
         });
       }
     } catch (error) {
+      console.error(error);
       const errorMessage: Message = {
         role: 'assistant',
         content: "Désolé, une erreur s'est produite. Veuillez réessayer.",
