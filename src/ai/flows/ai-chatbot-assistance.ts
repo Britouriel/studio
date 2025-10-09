@@ -11,7 +11,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import {generate} from 'genkit/generate';
-import {Message, Role} from 'genkit/model';
+import {Role} from 'genkit/model';
 
 const AIChatbotAssistanceInputSchema = z.object({
   history: z.array(
