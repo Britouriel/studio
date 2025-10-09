@@ -10,9 +10,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {config} from 'dotenv';
-
-config();
 
 const AIChatbotAssistanceInputSchema = z.object({
   history: z.array(
