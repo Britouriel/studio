@@ -13,7 +13,6 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import {ReadableStream} from 'stream/web';
 
-
 const AIChatbotAssistanceInputSchema = z.object({
   history: z.array(
     z.object({
